@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pəncə Baytarlıq Klinikası</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#142420;
+    --forest:#1F3A34;
+    --forest-deep:#0F1F1A;
+    --sage-bg:#EEF3EC;
+    --paper:#FFFFFF;
+    --honey:#E3A857;
+    --honey-deep:#C98A38;
+    --coral:#E8735F;
+    --mint:#C7DED0;
+    --line:#D9E3DB;
+    --max:1180px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--sage-bg);
+    color:var(--ink);
+    font-family:'Inter',-apple-system,'Segoe UI',Arial,sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Fraunces',Georgia,serif;
+    font-weight:600;
+    line-height:1.08;
+    letter-spacing:-0.01em;
+    color:var(--forest-deep);
+  }
+
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--honey-deep);
+    font-weight:600;
+  }
+
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  ul{list-style:none;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;}
+
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 32px;}
+
+  :focus-visible{outline:3px solid var(--honey);outline-offset:3px;border-radius:4px;}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(238,243,236,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid transparent;
+    transition:padding .35s ease, box-shadow .35s ease, border-color .35s ease;
+  }
+  header .wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    padding-top:24px;padding-bottom:24px;
+    transition:padding .35s ease;
+  }
+  header.scrolled .wrap{padding-top:14px;padding-bottom:14px;}
+  header.scrolled{border-color:var(--line);box-shadow:0 8px 24px -18px rgba(15,31,26,0.4);}
+
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-weight:600;font-size:1.25rem;color:var(--forest-deep);}
+  .brand svg{width:34px;height:34px;flex-shrink:0;}
+
+  nav.mainnav ul{display:flex;gap:34px;}
+  nav.mainnav a{
+    font-size:0.94rem;font-weight:500;color:var(--forest);
+    position:relative;padding:4px 0;
+  }
+  nav.mainnav a::after{
+    content:'';position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--honey);
+    transition:width .25s ease;
+  }
+  nav.mainnav a:hover::after{width:100%;}
+
+  .header-actions{display:flex;align-items:center;gap:18px;}
+  .tel-link{font-family:'JetBrains Mono',monospace;font-size:0.85rem;font-weight:600;color:var(--forest-deep);display:none;}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:13px 26px;border-radius:999px;font-weight:600;font-size:0.92rem;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--honey);color:var(--forest-deep);box-shadow:0 10px 22px -10px rgba(227,168,87,0.7);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 26px -10px rgba(227,168,87,0.85);}
+  .btn-ghost{background:transparent;color:var(--forest-deep);border:1.5px solid var(--forest-deep);}
+  .btn-ghost:hover{background:var(--forest-deep);color:var(--sage-bg);}
+  .btn-light{background:var(--sage-bg);color:var(--forest-deep);}
+  .btn-light:hover{transform:translateY(-2px);}
+
+  .hamburger{display:none;flex-direction:column;gap:5px;width:26px;}
+  .hamburger span{height:2px;background:var(--forest-deep);border-radius:2px;transition:transform .25s ease, opacity .25s ease;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:168px 0 100px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .wrap{
+    display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:center;
+  }
+  .hero-copy h1{font-size:clamp(2.4rem,4.6vw,3.7rem);margin:16px 0 22px;}
+  .hero-copy h1 em{font-style:normal;color:var(--honey-deep);}
+  .hero-copy p{font-size:1.08rem;color:#3B4E48;max-width:480px;margin-bottom:34px;}
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:46px;}
+
+  .hero-stats{display:flex;gap:40px;flex-wrap:wrap;}
+  .stat b{
+    display:block;font-family:'Fraunces',serif;font-size:1.9rem;color:var(--forest-deep);
+  }
+  .stat span{font-size:0.82rem;color:#5B6E67;}
+
+  .hero-visual{position:relative;height:440px;}
+  .pulse-card{
+    position:absolute;inset:0;
+    background:var(--forest-deep);
+    border-radius:28px;
+    overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 30px 60px -24px rgba(15,31,26,0.55);
+  }
+  .pulse-card svg{width:88%;}
+  .float-icon{
+    position:absolute;
+    background:var(--paper);
+    border-radius:16px;
+    padding:12px;
+    box-shadow:0 16px 30px -14px rgba(15,31,26,0.35);
+    animation:floaty 5.5s ease-in-out infinite;
+  }
+  .float-icon svg{width:26px;height:26px;}
+  .fi-1{top:8%;left:-4%;animation-delay:0s;}
+  .fi-2{bottom:12%;left:4%;animation-delay:1.1s;}
+  .fi-3{top:14%;right:-3%;animation-delay:2s;}
+  .fi-4{bottom:6%;right:8%;animation-delay:0.6s;}
+  @keyframes floaty{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-14px);}
+  }
+
+  /* heartbeat draw + paw fade */
+  .beat-line{
+    fill:none;stroke:var(--mint);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;
+    stroke-dasharray:900;stroke-dashoffset:900;
+    animation:drawBeat 4.5s ease-in-out infinite;
+  }
+  .paw-group{opacity:0;transform-origin:center;animation:showPaw 4.5s ease-in-out infinite;}
+  .paw-group circle{fill:var(--honey);}
+  @keyframes drawBeat{
+    0%{stroke-dashoffset:900;}
+    55%{stroke-dashoffset:0;}
+    85%{stroke-dashoffset:0;}
+    100%{stroke-dashoffset:-900;}
+  }
+  @keyframes showPaw{
+    0%,55%{opacity:0;transform:scale(0.6);}
+    68%,82%{opacity:1;transform:scale(1);}
+    95%,100%{opacity:0;transform:scale(0.6);}
+  }
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.is-visible{opacity:1;transform:translateY(0);}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:96px 0;}
+  .section-head{max-width:600px;margin-bottom:56px;}
+  .section-head .eyebrow{margin-bottom:14px;display:block;}
+  .section-head h2{font-size:clamp(1.9rem,3vw,2.5rem);}
+  .section-head p{color:#4A5C56;margin-top:14px;font-size:1.02rem;}
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .service-card{
+    background:var(--paper);border-radius:20px;padding:32px 28px;
+    border:1px solid var(--line);
+    transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  }
+  .service-card:hover{transform:translateY(-6px);box-shadow:0 24px 40px -22px rgba(15,31,26,0.28);border-color:transparent;}
+  .service-icon{
+    width:52px;height:52px;border-radius:14px;background:var(--mint);
+    display:flex;align-items:center;justify-content:center;margin-bottom:20px;
+  }
+  .service-card.urgent .service-icon{background:var(--coral);}
+  .service-icon svg{width:26px;height:26px;stroke:var(--forest-deep);}
+  .service-card.urgent .service-icon svg{stroke:#fff;}
+  .service-card h3{font-size:1.15rem;margin-bottom:8px;}
+  .service-card p{color:#526158;font-size:0.94rem;}
+
+  /* ---------- WHY BAND ---------- */
+  .why-band{
+    background:var(--forest-deep);color:var(--sage-bg);
+    border-radius:28px;
+    margin:0 32px;
+    padding:64px 48px;
+  }
+  .why-band .wrap{max-width:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;}
+  .why-band h2{color:#fff;font-size:clamp(1.7rem,2.6vw,2.2rem);margin-bottom:16px;}
+  .why-band p{color:#B9C9C2;max-width:440px;}
+  .why-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .why-stat{border-left:2px solid rgba(255,255,255,0.18);padding-left:18px;}
+  .why-stat b{
+    font-family:'Fraunces',serif;font-size:2.4rem;display:block;color:var(--honey);
+  }
+  .why-stat span{font-size:0.84rem;color:#9FB3AB;}
+
+  /* ---------- TEAM ---------- */
+  .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+  .team-card{
+    background:var(--paper);border-radius:20px;overflow:hidden;border:1px solid var(--line);
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .team-card:hover{transform:translateY(-6px);box-shadow:0 24px 40px -22px rgba(15,31,26,0.28);}
+  .team-photo{
+    height:180px;
+    background:linear-gradient(135deg,var(--mint),var(--sage-bg));
+    display:flex;align-items:center;justify-content:center;
+  }
+  .team-photo svg{width:64px;height:64px;stroke:var(--forest-deep);}
+  .team-info{padding:20px 22px 24px;}
+  .team-info h3{font-size:1.05rem;margin-bottom:4px;}
+  .team-info .role{font-family:'JetBrains Mono',monospace;font-size:0.74rem;color:var(--honey-deep);letter-spacing:0.04em;text-transform:uppercase;}
+  .team-info p{margin-top:10px;font-size:0.88rem;color:#526158;}
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .testi-card{
+    background:var(--paper);border-radius:20px;padding:30px 28px;border:1px solid var(--line);
+    position:relative;
+  }
+  .testi-quote{font-family:'Fraunces',serif;font-size:1.05rem;font-style:italic;color:var(--forest-deep);margin-bottom:20px;}
+  .testi-who{display:flex;align-items:center;gap:12px;}
+  .testi-avatar{
+    width:40px;height:40px;border-radius:50%;background:var(--mint);
+    display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--forest-deep);
+  }
+  .testi-who b{display:block;font-size:0.92rem;}
+  .testi-who span{font-size:0.78rem;color:#5B6E67;}
+
+  /* ---------- BOOKING CTA ---------- */
+  .booking{
+    background:var(--forest-deep);
+    position:relative;overflow:hidden;
+    border-radius:28px;margin:0 32px;
+    padding:72px 48px;
+    text-align:center;
+  }
+  .booking::before{
+    content:'';position:absolute;inset:0;
+    background-image:radial-gradient(var(--mint) 1.5px, transparent 1.5px);
+    background-size:26px 26px;
+    opacity:0.06;
+  }
+  .booking h2{color:#fff;font-size:clamp(1.9rem,3.2vw,2.6rem);position:relative;margin-bottom:14px;}
+  .booking p{color:#B9C9C2;position:relative;max-width:480px;margin:0 auto 32px;}
+  .booking .btn-row{position:relative;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:44px;}
+
+  .booking-form{
+    position:relative;
+    background:var(--paper);
+    border-radius:22px;
+    padding:40px 40px 34px;
+    max-width:720px;
+    margin:0 auto;
+    text-align:left;
+    box-shadow:0 30px 60px -24px rgba(0,0,0,0.4);
+  }
+  .booking-form h3{font-size:1.3rem;margin-bottom:24px;color:var(--forest-deep);}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .form-field{display:flex;flex-direction:column;gap:6px;}
+  .form-field.full{grid-column:1 / -1;}
+  .form-field label{font-size:0.82rem;font-weight:600;color:var(--forest);}
+  .form-field input,
+  .form-field select,
+  .form-field textarea{
+    font-family:'Inter',sans-serif;
+    font-size:0.95rem;
+    padding:12px 14px;
+    border-radius:10px;
+    border:1.5px solid var(--line);
+    background:var(--sage-bg);
+    color:var(--ink);
+    transition:border-color .2s ease, background .2s ease;
+  }
+  .form-field textarea{resize:vertical;min-height:80px;font-family:'Inter',sans-serif;}
+  .form-field input:focus,
+  .form-field select:focus,
+  .form-field textarea:focus{
+    border-color:var(--honey);
+    background:#fff;
+    outline:none;
+  }
+  .form-submit-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:26px;}
+  .form-note{font-size:0.82rem;color:#5B6E67;}
+  .form-success{
+    display:none;
+    margin-top:18px;
+    padding:14px 16px;
+    border-radius:10px;
+    background:var(--mint);
+    color:var(--forest-deep);
+    font-size:0.9rem;
+    font-weight:600;
+  }
+  .form-success.show{display:block;}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:72px 0 40px;}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:56px;}
+  .footer-brand .brand{margin-bottom:14px;}
+  .footer-brand p{color:#4A5C56;font-size:0.92rem;max-width:280px;}
+  .footer-col h4{font-family:'JetBrains Mono',monospace;font-size:0.76rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--forest-deep);margin-bottom:16px;}
+  .footer-col li{margin-bottom:10px;font-size:0.92rem;color:#4A5C56;}
+  .footer-col a:hover{color:var(--honey-deep);}
+  .footer-bottom{
+    border-top:1px solid var(--line);padding-top:24px;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    font-size:0.82rem;color:#6A7B74;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:980px){
+    nav.mainnav{display:none;}
+    .hero .wrap{grid-template-columns:1fr;}
+    .hero-visual{height:340px;order:-1;}
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+    .team-grid{grid-template-columns:repeat(2,1fr);}
+    .testi-grid{grid-template-columns:1fr;}
+    .why-band .wrap{grid-template-columns:1fr;}
+    .why-band, .booking{margin:0 16px;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:600px){
+    .wrap{padding:0 20px;}
+    .hero{padding:140px 0 70px;}
+    .services-grid{grid-template-columns:1fr;}
+    .team-grid{grid-template-columns:1fr;}
+    .why-stats{grid-template-columns:1fr 1fr;}
+    .footer-grid{grid-template-columns:1fr;}
+    .hamburger{display:flex;}
+    .header-actions .btn-ghost{display:none;}
+    .booking-form{padding:28px 22px 26px;}
+    .form-grid{grid-template-columns:1fr;}
+    .form-submit-row{flex-direction:column;align-items:stretch;text-align:left;}
+    .form-submit-row .btn{width:100%;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="wrap">
+    <a href="#top" class="brand">
+      <svg viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="19" stroke="#1F3A34" stroke-width="2"/>
+        <path d="M9 21 L15 21 L18 14 L22 27 L25 21 L31 21" stroke="#E3A857" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+      Pəncə
+    </a>
+    <nav class="mainnav">
+      <ul>
+        <li><a href="#xidmetler">Xidmətlər</a></li>
+        <li><a href="#komanda">Komanda</a></li>
+        <li><a href="#reyler">Rəylər</a></li>
+        <li><a href="#elaqe">Əlaqə</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <span class="tel-link">+994 12 345 67 89</span>
+      <a href="#elaqe" class="btn btn-ghost">Randevu al</a>
+    </div>
+    <button class="hamburger" aria-label="Menyu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="eyebrow">7/24 Qəbul • Təcili Baytarlıq Yardımı</span>
+        <h1>Hər döyüntüdə <em>yanınızdayıq</em></h1>
+        <p>Pəncə Baytarlıq Klinikası — müasir diaqnostik avadanlıq, təcrübəli baytar komandası və ürəklə qulluq. Sizin dostunuz bizim üçün ailə üzvüdür.</p>
+        <div class="hero-actions">
+          <a href="#elaqe" class="btn btn-primary">Randevu al</a>
+          <a href="#xidmetler" class="btn btn-ghost">Xidmətlərə bax</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>12.500+</b><span>Sağalan pəncə</span></div>
+          <div class="stat"><b>15 il</b><span>Klinik təcrübə</span></div>
+          <div class="stat"><b>24/7</b><span>Təcili yardım</span></div>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="pulse-card">
+          <svg viewBox="0 0 400 200">
+            <path class="beat-line" d="M10,100 L90,100 L115,40 L150,160 L180,70 L205,130 L230,100 L390,100"/>
+            <g class="paw-group" transform="translate(300,90)">
+              <circle cx="0" cy="10" r="11"/>
+              <circle cx="-18" cy="-8" r="6.5"/>
+              <circle cx="0" cy="-16" r="7"/>
+              <circle cx="18" cy="-8" r="6.5"/>
+            </g>
+          </svg>
+        </div>
+        <div class="float-icon fi-1"><svg viewBox="0 0 24 24" fill="none" stroke="#1F3A34" stroke-width="1.8"><path d="M4 10c0-3 2-5 4-5s4 2 4 5-2 8-4 8-4-5-4-8Z"/><path d="M12 10c0-3 2-5 4-5s4 2 4 5-2 8-4 8-4-5-4-8Z"/></svg></div>
+        <div class="float-icon fi-2"><svg viewBox="0 0 24 24" fill="none" stroke="#1F3A34" stroke-width="1.8"><circle cx="12" cy="13" r="7"/><path d="M9 6 7 3M15 6l2-3"/></svg></div>
+        <div class="float-icon fi-3"><svg viewBox="0 0 24 24" fill="none" stroke="#E3A857" stroke-width="1.8"><path d="M12 21s-7-4.35-9.5-8.5C.5 8.5 3 5 6.5 5c2 0 3.5 1.3 4.5 2.7C12 6.3 13.5 5 15.5 5 19 5 21.5 8.5 19.5 12.5 17 16.65 12 21 12 21Z"/></svg></div>
+        <div class="float-icon fi-4"><svg viewBox="0 0 24 24" fill="none" stroke="#1F3A34" stroke-width="1.8"><path d="M12 3v6M8 6l4 3 4-3M6 21c0-4 3-6 6-6s6 2 6 6"/></svg></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="xidmetler">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Xidmətlər</span>
+        <h2>Baytarlıq qulluğunun hər sahəsi bir dam altında</h2>
+        <p>Diaqnostikadan cərrahiyyəyə, profilaktikadan təcili yardıma qədər — pəncəniz üçün lazım olan hər şey.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M5 3v6a4 4 0 0 0 8 0V3M9 3v3M13 3v3M17 14a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 0v3a4 4 0 0 1-4 4H9"/></svg></div>
+          <h3>Ümumi Müayinə</h3>
+          <p>Tam sağlamlıq yoxlaması, erkən diaqnostika və illik profilaktik baxış.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M18 3l3 3-9 9-4 1 1-4 9-9ZM14 7l3 3"/></svg></div>
+          <h3>Vaksinasiya</h3>
+          <p>Yaş və növə uyğun peyvənd cədvəli, parazitlərə qarşı profilaktika.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M6 3v7a3 3 0 0 0 3 3h1v8M14 3v7a3 3 0 0 1-3 3M6 3h2M14 3h2"/></svg></div>
+          <h3>Cərrahiyyə</h3>
+          <p>Steril əməliyyat otağı, təcrübəli cərrah komandası, tam nəzarətli bərpa.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M8 3c-2 0-3 2-3 4 0 3 1 4 1 7a3 3 0 0 0 6 0c0-1 .5-1 1 0a3 3 0 0 0 6 0c0-3 1-4 1-7 0-2-1-4-3-4-1.5 0-2 1-3 1s-1.5-1-3-1-1.5 1-3 1-1.5-1-3-1Z"/></svg></div>
+          <h3>Diş Baxımı</h3>
+          <p>Diş daşı təmizliyi, ağız boşluğu sağlamlığı və stomatoloji müalicə.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.5 15.5M14.5 14.5 20 20M8.5 8.5 12 12"/></svg></div>
+          <h3>Qrooming</h3>
+          <p>Peşəkar yuyulma, tük baxımı, dırnaq kəsimi — pəncəniz təzə görünsün.</p>
+        </div>
+        <div class="service-card urgent reveal">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M12 21s-7-4.35-9.5-8.5C.5 8.5 3 5 6.5 5c2 0 3.5 1.3 4.5 2.7C12 6.3 13.5 5 15.5 5 19 5 21.5 8.5 19.5 12.5 17 16.65 12 21 12 21Z"/><path d="M8 12h2l1.5-3 2 5 1.5-2h1.5"/></svg></div>
+          <h3>Təcili Yardım 24/7</h3>
+          <p>Gecə-gündüz açıq təcili qəbul, kritik vəziyyətlərdə ani müdaxilə.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY BAND -->
+  <section>
+    <div class="why-band reveal">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow" style="color:#E3A857;">Niyə Pəncə?</span>
+          <h2>Rəqəmlər arxasında qayğı dayanır</h2>
+          <p>Hər müayinə kartı, hər peyvənd tarixçəsi diqqətlə izlənilir — heyvanınızın sağlamlıq tarixi bizim üçün əvəzsizdir.</p>
+        </div>
+        <div class="why-stats">
+          <div class="why-stat"><b>15</b><span>il təcrübə</span></div>
+          <div class="why-stat"><b>9</b><span>baytar həkim</span></div>
+          <div class="why-stat"><b>98%</b><span>məmnuniyyət</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="komanda">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Komanda</span>
+        <h2>Pəncənizə qulluq edən üzlər</h2>
+        <p>Fərqli sahələr üzrə ixtisaslaşmış, təcrübəli baytar həkimlərimizlə tanış olun.</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card reveal">
+          <div class="team-photo"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></svg></div>
+          <div class="team-info">
+            <h3>Dr. Aygün Məmmədova</h3>
+            <span class="role">Baş baytar həkim</span>
+            <p>Kiçik heyvanlar üzrə 14 illik təcrübə.</p>
+          </div>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-photo"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></svg></div>
+          <div class="team-info">
+            <h3>Dr. Elvin Hüseynov</h3>
+            <span class="role">Cərrah</span>
+            <p>Ortopedik və yumşaq toxuma cərrahiyyəsi.</p>
+          </div>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-photo"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></svg></div>
+          <div class="team-info">
+            <h3>Dr. Nərmin Quliyeva</h3>
+            <span class="role">Ekzotik heyvanlar</span>
+            <p>Quş və kiçik məməlilər üzrə mütəxəssis.</p>
+          </div>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-photo"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></svg></div>
+          <div class="team-info">
+            <h3>Dr. Tural Əliyev</h3>
+            <span class="role">Stomatoloq</span>
+            <p>Ağız boşluğu sağlamlığı üzrə ixtisaslaşıb.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="reyler">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Rəylər</span>
+        <h2>Sahiblər nə deyir</h2>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card reveal">
+          <p class="testi-quote">"Zeytun gecə xəstələnəndə saat 2-də açıq idilər. Bu qayğı üçün minnətdaram."</p>
+          <div class="testi-who">
+            <div class="testi-avatar">Z</div>
+            <div><b>Nigar R.</b><span>Zeytun'un sahibi, it</span></div>
+          </div>
+        </div>
+        <div class="testi-card reveal">
+          <p class="testi-quote">"Mars'ın əməliyyatı çox peşəkar keçdi, komanda hər addımı izah etdi."</p>
+          <div class="testi-who">
+            <div class="testi-avatar">M</div>
+            <div><b>Kamran S.</b><span>Mars'ın sahibi, pişik</span></div>
+          </div>
+        </div>
+        <div class="testi-card reveal">
+          <p class="testi-quote">"Limon üçün ekzotik heyvan mütəxəssisi tapmaq çətin idi, burda tapdıq."</p>
+          <div class="testi-who">
+            <div class="testi-avatar">L</div>
+            <div><b>Aynur T.</b><span>Limon'un sahibi, tutuquşu</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="elaqe">
+    <div class="booking reveal">
+      <h2>Pəncəniz üçün randevu ayırın</h2>
+      <p>Bu gün zəng edin, ya da aşağıdakı formu doldurun — 30 dəqiqə ərzində geri dönüş edirik.</p>
+      <div class="btn-row">
+        <a href="tel:+994123456789" class="btn btn-light">+994 12 345 67 89</a>
+      </div>
+
+      <form class="booking-form" id="bookingForm">
+        <span class="eyebrow form-eyebrow">Onlayn Randevu Formu</span>
+        <h3>Məlumatlarınızı buradan göndərin</h3>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="ownerName">Ad Soyad</label>
+            <input type="text" id="ownerName" name="ownerName" placeholder="Adınız və soyadınız" required>
+          </div>
+          <div class="form-field">
+            <label for="phone">Telefon nömrəsi</label>
+            <input type="tel" id="phone" name="phone" placeholder="+994 XX XXX XX XX" required>
+          </div>
+          <div class="form-field">
+            <label for="petType">Heyvanın növü</label>
+            <select id="petType" name="petType" required>
+              <option value="" disabled selected>Seçin</option>
+              <option>İt</option>
+              <option>Pişik</option>
+              <option>Quş</option>
+              <option>Digər</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="service">Xidmət növü</label>
+            <select id="service" name="service" required>
+              <option value="" disabled selected>Seçin</option>
+              <option>Ümumi Müayinə</option>
+              <option>Vaksinasiya</option>
+              <option>Cərrahiyyə</option>
+              <option>Diş Baxımı</option>
+              <option>Qrooming</option>
+              <option>Təcili Yardım</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="apptDate">Tarix</label>
+            <input type="date" id="apptDate" name="apptDate" required>
+          </div>
+          <div class="form-field">
+            <label for="apptTime">Saat</label>
+            <input type="time" id="apptTime" name="apptTime" required>
+          </div>
+          <div class="form-field full">
+            <label for="notes">Qeyd (istəyə bağlı)</label>
+            <textarea id="notes" name="notes" placeholder="Heyvanınızla bağlı əlavə məlumat..."></textarea>
+          </div>
+        </div>
+        <div class="form-submit-row">
+          <span class="form-note">Məlumatlarınız yalnız randevu təsdiqi üçün istifadə olunur.</span>
+          <button type="submit" class="btn btn-primary">Randevunu göndər</button>
+        </div>
+        <div class="form-success" id="formSuccess">✓ Təşəkkürlər! Randevu tələbiniz alındı, tezliklə sizinlə əlaqə saxlayacağıq.</div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand">
+          <svg viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="19" stroke="#1F3A34" stroke-width="2"/>
+            <path d="M9 21 L15 21 L18 14 L22 27 L25 21 L31 21" stroke="#E3A857" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+          Pəncə
+        </a>
+        <p>Pəncəniz üçün qəlbən qayğı göstərən baytarlıq klinikası.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Naviqasiya</h4>
+        <ul>
+          <li><a href="#xidmetler">Xidmətlər</a></li>
+          <li><a href="#komanda">Komanda</a></li>
+          <li><a href="#reyler">Rəylər</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>İş saatları</h4>
+        <ul>
+          <li>B.e – Şənbə: 09:00–20:00</li>
+          <li>Bazar: Yalnız təcili yardım</li>
+          <li>Təcili xətt: 24/7</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Əlaqə</h4>
+        <ul>
+          <li>+994 12 345 67 89</li>
+          <li>info@pencevet.az</li>
+          <li>Bakı, Nərimanov r.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Pəncə Baytarlıq Klinikası</span>
+      <span>Bu nümunə sayt təqdimat məqsədi ilə hazırlanmışdır</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Header scroll state
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Mobile hamburger
+  const hamburger = document.querySelector('.hamburger');
+  const mainnav = document.querySelector('.mainnav');
+  hamburger.addEventListener('click', () => {
+    const open = mainnav.style.display === 'block';
+    mainnav.style.display = open ? 'none' : 'block';
+    if(!open){
+      mainnav.style.position='absolute';
+      mainnav.style.top='100%';
+      mainnav.style.left='0';
+      mainnav.style.right='0';
+      mainnav.style.background='#EEF3EC';
+      mainnav.style.padding='20px 32px';
+      mainnav.querySelector('ul').style.flexDirection='column';
+      mainnav.querySelector('ul').style.gap='18px';
+    }
+  });
+
+  // Booking form (demo submission)
+  const bookingForm = document.getElementById('bookingForm');
+  const formSuccess = document.getElementById('formSuccess');
+  if(bookingForm){
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formSuccess.classList.add('show');
+      bookingForm.querySelector('button[type="submit"]').textContent = 'Göndərildi ✓';
+      setTimeout(() => { bookingForm.reset(); }, 400);
+    });
+  }
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('is-visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
